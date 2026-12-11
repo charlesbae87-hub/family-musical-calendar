@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffdf8"><title>우리 가족 공연 캘린더 🎭</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#253044;background:#faf8f3}
+*{box-sizing:border-box}body{margin:0}main{max-width:960px;padding:24px 18px 70px;margin:auto}
+h1{font-size:clamp(23px,5vw,35px);letter-spacing:-.045em;margin:4px 0}p{line-height:1.55}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.sub{color:#647080;font-size:14px;margin:4px 0 18px}
+.hero{padding:25px;background:#fff;border:1px solid #e9e5dc;border-radius:18px}
+.notice{padding:13px 16px;border-radius:12px;background:#f5f2ec;color:#5d6570;font-size:13px;line-height:1.65}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:18px 0}
+button,select,input{font:inherit;border-radius:10px;border:1px solid #d7dce1;background:#fff;padding:10px 12px;color:#253044}
+button{cursor:pointer}button:hover,a:hover{opacity:.8}
+input{flex:1;min-width:140px}select{max-width:220px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}
+.pill{white-space:nowrap;border-radius:40px;background:#fff}
+.pill.active{background:#263b58;color:white}
+.monthbox{margin:18px 0;background:white;border:1px solid #e7e9ef;border-radius:17px;padding:20px}
+.monthhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.monthhead h2{font-size:21px;margin:0}
+.legend{color:#667182;font-size:13px;line-height:1.6;margin:8px 0}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.weekdays{margin-top:16px;text-align:center;font-size:12px;color:#7c8797}
+.day{min-height:51px;padding:7px 5px;border:1px solid #e9edf1;border-radius:8px;text-align:left;font-size:13px;background:#fff}
+.day.muted{background:#f7f8fa;color:#acb3bc}
+.day.is-today{border-color:#537caa}
+.day.has-single{background:#eaf2ff}
+.day .n{font-weight:650}.day .dot{display:block;font-size:10px;color:#2e5d95}
+.eventshead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.eventshead h2{font-size:19px;margin:0}
+.count{color:#637080;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{border:1px solid #e7e9ee;border-radius:13px;padding:16px;background:#fff}
+.card h3{font-size:16px;line-height:1.4;margin:0 0 10px}
+.date{font-size:14px;font-weight:650;margin:6px 0;color:#3a5a7d}
+.meta{font-size:13px;line-height:1.65;color:#526071}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+a.link{font-size:12px;text-decoration:none;color:#21598d;background:#eff5fd;padding:9px 10px;border-radius:8px}
+.small{font-size:12px;color:#738092}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){main{padding:13px 12px 50px}.hero{padding:19px}.monthbox{padding:15px}.day{min-height:43px}.day .dot{font-size:9px}.cards{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="hero">
+<div class="top"><div><h1>🎭 우리 가족 공연 캘린더</h1><p class="sub">분당 주변 어린이·가족 공연을 월별로 찾아봐요 ♡</p></div>
+<div class="actions"><button id="share">공유하기 ♡</button><button id="copy">링크 복사</button></div></div>
+<div id="summary" class="notice">공연 목록을 불러오는 중...</div>
+<div class="toolbar"><input id="search" type="search" placeholder="공연명·공연장 검색"><select id="age"><option value="all">모든 관람연령</option><option value="eligible">입장 가능 표시만</option><option value="check">입장연령 확인 필요</option></select></div>
+<div id="months" class="pills"></div>
+</div>
+<section id="monthbox" class="monthbox"></section>
+<section><div class="eventshead"><h2 id="listtitle">공연 기간 기준 목록</h2><span id="counter" class="count"></span></div><div id="events" class="cards"></div></section>
+<p class="small">이 사이트는 아이폰·구글 캘린더와 연동하지 않습니다. 실제 회차·잔여석·예매 가능 여부는 각 공연장과 예매처에서 확인해 주세요. 공개 페이지에는 가족 개인정보나 API 키를 넣지 않습니다.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const now=new Date();
+let all=[],selected=new Date(now.getFullYear(),now.getMonth(),1),updated="";
+const pad=n=>String(n).padStart(2,"0");
+const ym=d=>d.getFullYear()+"-"+pad(d.getMonth()+1);
+const parse=s=>new Date(s+"T12:00:00");
+const safe=t=>String(t||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function monthRange(d){return [new Date(d.getFullYear(),d.getMonth(),1),new Date(d.getFullYear(),d.getMonth()+1,0,23,59)]}
+function overlaps(e,d){const [a,b]=monthRange(d);return parse(e.start)<=b&&parse(e.end)>=a}
+function matches(e){
+ const q=$("search").value.trim().toLowerCase();
+ if(q&&!(e.name+" "+e.venue).toLowerCase().includes(q))return false;
+ const a=$("age").value,age=e.age||"";
+ if(a==="eligible"&&!age.includes("연령상 관람 가능"))return false;
+ if(a==="check"&&age.includes("연령상 관람 가능"))return false;
+ return true;
+}
+function monthAdd(d,n){return new Date(d.getFullYear(),d.getMonth()+n,1)}
+function renderMonths(){
+ const base=new Date(now.getFullYear(),now.getMonth(),1);
+ $("months").innerHTML=Array.from({length:4},(_,i)=>{
+ const d=monthAdd(base,i),count=all.filter(e=>overlaps(e,d)).length;
+ return '<button class="pill '+(ym(d)===ym(selected)?"active":"")+'" data-month="'+ym(d)+'">'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 · '+count+'건</button>'
+ }).join("");
+ document.querySelectorAll("[data-month]").forEach(x=>x.onclick=()=>{
+  const [y,m]=x.dataset.month.split("-").map(Number);selected=new Date(y,m-1,1);render();
+ });
+}
+function renderCalendar(items){
+ const year=selected.getFullYear(),month=selected.getMonth();
+ const first=new Date(year,month,1),len=new Date(year,month+1,0).getDate(),offset=first.getDay();
+ const exact=new Map();
+ for(const e of items)if(e.start===e.end){
+ const d=parse(e.start);if(d.getFullYear()===year&&d.getMonth()===month)exact.set(d.getDate(),(exact.get(d.getDate())||0)+1)
+ }
+ const cells=[];
+ for(let i=0;i<offset;i++)cells.push('<div class="day muted"></div>');
+ for(let day=1;day<=len;day++){
+ const isToday=now.getFullYear()===year&&now.getMonth()===month&&now.getDate()===day;
+ const count=exact.get(day)||0;
+ cells.push('<div class="day '+(count?"has-single ":"")+(isToday?"is-today":"")+'"><span class="n">'+day+'</span>'+(count?'<span class="dot">'+count+'건 · 단일일정</span>':'')+'</div>')
+ }
+ $("monthbox").innerHTML='<div class="monthhead"><button id="prev" aria-label="이전 달">‹</button><h2>'+year+'년 '+(month+1)+'월</h2><button id="next" aria-label="다음 달">›</button></div><p class="legend">● 표시된 날짜는 시작일=종료일인 공연만 나타냅니다. 기간이 여러 날인 공연의 실제 회차는 아래 목록에서 확인해 주세요.</p><div class="weekdays">'+["일","월","화","수","목","금","토"].map(v=>'<span>'+v+'</span>').join("")+'</div><div class="calendar">'+cells.join("")+'</div>';
+ $("prev").onclick=()=>{selected=monthAdd(selected,-1);render()};
+ $("next").onclick=()=>{selected=monthAdd(selected,1);render()};
+}
+function render(){
+ renderMonths();
+ const items=all.filter(e=>overlaps(e,selected)&&matches(e)).sort((a,b)=>a.start.localeCompare(b.start)||a.name.localeCompare(b.name));
+ renderCalendar(items);
+ $("counter").textContent=items.length+"건";
+ $("listtitle").textContent=(selected.getMonth()+1)+"월 공연 기간 기준 목록";
+ $("events").innerHTML=items.length?items.map(e=>{
+  const links=(e.links||[]).filter(l=>/^https?:\/\//.test(l.url)).map(l=>'<a class="link" target="_blank" rel="noopener noreferrer" href="'+safe(l.url)+'">'+safe(l.label).replace(/공연 관련 외부 페이지.*/,"공연 안내")+'</a>').join("");
+  const age=e.age||"관람연령 확인 필요";
+  return '<article class="card"><h3>'+safe(e.name)+'</h3><div class="date">📅 '+safe(e.start)+' ~ '+safe(e.end)+'</div><div class="meta">📍 '+safe(e.venue)+'<br>👶 '+safe(age)+'<br>⏱ '+safe(e.runtime||"공연시간 미확인")+' · 💳 '+safe(e.price||"가격 미확인")+'</div><div class="links">'+links+'</div><div class="small" style="margin-top:9px">※ 공연 기간 기준 · 회차/판매 여부 미확인</div></article>';
+ }).join(""):'<p class="small">이 달에는 현재 조건에 맞는 공연이 없습니다.</p>';
+}
+$("search").addEventListener("input",render);
+$("age").addEventListener("change",render);
+$("copy").onclick=()=>navigator.clipboard.writeText(location.href).then(()=>alert("캘린더 링크를 복사했어요!")).catch(()=>prompt("복사할 주소",location.href));
+$("share").onclick=async()=>{
+ const share={title:"우리 가족 공연 캘린더",text:"어린이 공연 월별로 함께 골라봐요 ♡",url:location.href};
+ if(navigator.share){try{await navigator.share(share);return}catch(e){if(e.name==="AbortError")return}}
+ $("copy").click();
+};
+(async()=>{
+ try{
+  const r=await fetch("./events.json",{cache:"no-store"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const payload=await r.json();
+  all=Array.isArray(payload.events)?payload.events:[];
+  updated=payload.updated||"미확인";
+  $("summary").textContent="총 "+all.length+"개 공연 · 마지막 데이터 갱신 "+updated+" · 실제 공연 회차 및 예매 가능 여부는 미확인입니다.";
+  render();
+ }catch(e){$("summary").textContent="공연 데이터를 불러오지 못했어요. 잠시 후 다시 확인해 주세요. ("+e.message+")";}
+})();
+</script>
+</body></html>

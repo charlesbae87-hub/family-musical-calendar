@@ -139,7 +139,9 @@ $("share").onclick=async()=>{
   const stale=Array.isArray(payload.stale_sources)?payload.stale_sources.filter(x=>["KOPIS","서울시"].includes(x)):[];
   const fresh=Array.isArray(payload.fresh_sources)?payload.fresh_sources.filter(x=>["KOPIS","서울시"].includes(x)):[];
   // Compare calendar days in Korea; visitor timezone must not change freshness warnings.
-  const koreaToday=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const koreaParts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const koreaField=k=>koreaParts.find(p=>p.type===k)?.value||"";
+  const koreaToday=koreaField("year")+"-"+koreaField("month")+"-"+koreaField("day");
   const fromDate=Date.parse(updated+"T00:00:00Z"),toDate=Date.parse(koreaToday+"T00:00:00Z");
   const daysOld=Number.isFinite(fromDate)&&Number.isFinite(toDate)?Math.floor((toDate-fromDate)/86400000):999;
   const timeText=stamp&&stamp.length>=16?stamp.slice(0,16).replace("T"," ")+" (한국시간)":(updated||"확인 불가");

@@ -38,6 +38,7 @@ input{flex:1;min-width:140px}select{max-width:220px}
 .meta{font-size:13px;line-height:1.65;color:#526071}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 a.link{font-size:12px;text-decoration:none;color:#21598d;background:#eff5fd;padding:9px 10px;border-radius:8px}
+a.link.preview{color:#7d415e;background:#fff0f5;border:1px solid #f1cfdd;font-weight:650}.links-intro{margin-top:10px;font-size:12px;color:#657186}.links-intro+.links{margin-top:7px}
 .small{font-size:12px;color:#738092}
 .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:600px){main{padding:13px 12px 50px}.hero{padding:19px}.monthbox{padding:15px}.day{min-height:43px}.day .dot{font-size:9px}.cards{grid-template-columns:1fr}}
@@ -105,6 +106,17 @@ function renderCalendar(items){
  $("next").onclick=()=>{selected=monthAdd(selected,1);selectedDay=null;render()};
  document.querySelectorAll("[data-date]").forEach(el=>el.onclick=()=>{selectedDay=(selectedDay===el.dataset.date?null:el.dataset.date);render()});
 }
+// Only manually verified matching productions; footage from other regions is labeled.
+const curatedPreviews={
+  "PF305399":{type:"video",url:"https://www.youtube.com/watch?v=BenZY0pI9fM",note:"같은 작품의 공식 홍보영상 · 공연 지역과 일정은 다를 수 있어요."},
+  "PF307925":{type:"video",url:"https://www.youtube.com/watch?v=5mj_xbqVGRc",note:"같은 작품 홍보영상 · 다른 지역 공연 소개일 수 있어요."},
+  "PF299039":{type:"info",url:"https://www.ticketlink.co.kr/help/notice/65688",note:"옥토넛 시즌4 용인 공연의 공식 안내 페이지예요."}
+};
+function previewFor(e){
+ const official=(e.links||[]).find(l=>/^(?:https?:\/\/)?(?:www\.)?kopis\.or\.kr\//i.test(l.url||""));
+ const id=official?.url?.match(/[?&]mt20Id=(PF\d+)/i)?.[1]||"";
+ return curatedPreviews[id]||null;
+}
 function render(){
  renderMonths();
  const monthItems=all.filter(e=>overlaps(e,selected)&&matches(e));
@@ -116,8 +128,10 @@ function render(){
   // KOPIS detail URLs are unreliable in mobile/in-app browsers. Show only external venue/booking links.
   const usableLinks=(e.links||[]).filter(l=>/^https?:\/\//.test(l.url)&&!/^https?:\/\/(?:www\.)?kopis\.or\.kr\//i.test(l.url));
   const links=usableLinks.map(l=>'<a class="link" target="_blank" rel="noopener noreferrer" href="'+safe(l.url)+'">'+safe(l.label).replace(/공연 관련 외부 페이지.*/,"공연 안내")+'</a>').join("") || '<span class="small">현재 확인된 외부 예매·공연 안내 링크가 없습니다.</span>';
+  const preview=previewFor(e);
+  const previewHtml=preview?'<div class="links-intro">공연 소개</div><div class="links"><a class="link preview" target="_blank" rel="noopener noreferrer" href="'+safe(preview.url)+'">'+(preview.type==="video"?"▶ 공연 미리보기":"공연 소개 보기")+'</a></div><div class="small" style="margin-top:5px">'+safe(preview.note)+'</div>':"";
   const age=e.age||"관람연령 확인 필요";
-  return '<article class="card"><h3>'+safe(e.name)+'</h3><div class="date">📅 '+safe(e.start)+' ~ '+safe(e.end)+'</div><div class="meta">📍 '+safe(e.venue)+'<br>👶 '+safe(age)+'<br>⏱ '+safe(e.runtime||"공연시간 미확인")+' · 💳 '+safe(e.price||"가격 미확인")+'</div><div class="links">'+links+'</div><div class="small" style="margin-top:9px">※ 공연 기간 기준 · 회차/판매 여부 미확인</div></article>';
+  return '<article class="card"><h3>'+safe(e.name)+'</h3><div class="date">📅 '+safe(e.start)+' ~ '+safe(e.end)+'</div><div class="meta">📍 '+safe(e.venue)+'<br>👶 '+safe(age)+'<br>⏱ '+safe(e.runtime||"공연시간 미확인")+' · 💳 '+safe(e.price||"가격 미확인")+'</div><div class="links">'+links+'</div>'+previewHtml+'<div class="small" style="margin-top:9px">※ 공연 기간 기준 · 회차/판매 여부 미확인</div></article>';
  }).join(""):'<p class="small">이 달에는 현재 조건에 맞는 공연이 없습니다.</p>';
 }
 $("search").addEventListener("input",render);

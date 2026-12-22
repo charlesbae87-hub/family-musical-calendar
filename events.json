@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-21",
-  "generated_at": "2026-12-21T10:53+09:00",
+  "updated": "2026-12-22",
+  "generated_at": "2026-12-22T12:43+09:00",
   "fresh_sources": [
     "서울시",
     "KOPIS"
@@ -10,13 +10,13 @@
   "notice": "공연 기간 기준 안내입니다. 실제 공연 회차·예매 가능 여부는 미확인입니다.",
   "events": [
     {
-      "runtime": "40분",
-      "end": "2026-12-31",
-      "start": "2026-11-04",
       "name": "오즈의 크리스마스 [서울 송파]",
       "age": "30개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "아동 16,000원, 성인 8,000원",
+      "start": "2026-11-04",
       "venue": "송파어린이문화회관 (아이소리홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "40분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -27,16 +27,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1235604"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-31"
     },
     {
-      "runtime": "50분",
-      "end": "2026-12-27",
-      "start": "2026-12-02",
       "name": "크리스마스 대소동 [수원]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 35,000원",
+      "start": "2026-12-02",
       "venue": "KBS 수원아트홀 (KBS 수원아트홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -51,32 +51,32 @@
           "url": "https://timeticket.co.kr/product/7495"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-27"
     },
     {
-      "runtime": "미확인",
-      "end": "2026-12-25",
-      "start": "2026-12-25",
       "name": "[강동문화재단] 가족음악극 [용궁에서 온 편지]",
       "age": "48개월 이상 · 입장 기준 미충족(48개월 이상): 사전 확인 필수",
       "price": "전석 50,000원",
+      "start": "2026-12-25",
       "venue": "강동아트센터 소극장 드림 (강동구)",
+      "source_checked": "서울 열린데이터광장 (culturalEventInfo) / 확인시각: 2026-12-22 12:43",
+      "runtime": "미확인",
       "links": [
         {
           "label": "공식 공연 정보",
           "url": "https://www.gdfac.or.kr/product/ko/performance/258542"
         }
       ],
-      "source_checked": "서울 열린데이터광장 (culturalEventInfo) / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-25"
     },
     {
-      "runtime": "1시간",
-      "end": "2026-12-25",
-      "start": "2026-12-25",
       "name": "다이노: 공룡세계에서 살아남기 [성남]",
       "age": "20개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 40,000원",
+      "start": "2026-12-25",
       "venue": "성남아트센터 (앙상블씨어터)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -95,16 +95,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1760868"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-25"
     },
     {
-      "runtime": "1시간",
-      "end": "2026-12-25",
-      "start": "2026-12-25",
       "name": "산타클로스와 브레멘음악대 [용인]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "R석 40,000원, S석 30,000원",
+      "start": "2026-12-25",
       "venue": "용인시평생학습관 (여성회관) (큰어울마당)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -123,16 +123,16 @@
           "url": "https://ticket.yes24.com/Perf/60419"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-25"
     },
     {
-      "runtime": "1시간",
-      "end": "2026-12-26",
-      "start": "2026-12-25",
       "name": "아기돼지 삼형제 [용인]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "전석 40,000원",
+      "start": "2026-12-25",
       "venue": "경기아트센터 경기국악원 (국악당)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -141,18 +141,22 @@
         {
           "label": "네이버 예약",
           "url": "https://booking.naver.com/booking/12/bizes/1776923"
+        },
+        {
+          "label": "타임티켓",
+          "url": "https://timeticket.co.kr/product/7661"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-26"
     },
     {
-      "runtime": "55분",
-      "end": "2026-12-27",
-      "start": "2026-12-25",
       "name": "루돌프의 크리스마스 선물 [용인]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "전석 40,000원",
+      "start": "2026-12-25",
       "venue": "용인문화예술원 (마루홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "55분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -167,16 +171,16 @@
           "url": "https://timeticket.co.kr/product/7646"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-27"
     },
     {
-      "runtime": "1시간",
-      "end": "2026-12-26",
-      "start": "2026-12-26",
       "name": "어린이 마술쇼 [성남]",
       "age": "20개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 30,000원",
+      "start": "2026-12-26",
       "venue": "성남아트센터 (앙상블씨어터)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -195,16 +199,16 @@
           "url": "https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79566"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-26"
     },
     {
-      "runtime": "50분",
-      "end": "2026-12-26",
-      "start": "2026-12-26",
       "name": "호두까기인형 [서울 강남]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "네이버 1인권 판매석 14,900원, 네이버 특가 판매석 9,900원",
+      "start": "2026-12-26",
       "venue": "강남구민회관 (강당)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -215,16 +219,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1768921"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-26"
     },
     {
-      "runtime": "50분",
-      "end": "2026-12-27",
-      "start": "2026-12-26",
       "name": "스크루지 아저씨의 크리스마스 캐롤 [수원]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "R석 50,000원",
+      "start": "2026-12-26",
       "venue": "수원문화원 (빛누리아트홀) (수원문화원 (빛누리아트홀) )",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -235,16 +239,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1710741"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-27"
     },
     {
-      "runtime": "50분",
-      "end": "2026-12-27",
-      "start": "2026-12-27",
       "name": "호두까기 인형 [수원]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "사전예약 14,900원",
+      "start": "2026-12-27",
       "venue": "AK플라자 [수원] (아트홀 )",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -255,16 +259,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1754253"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2026-12-27"
     },
     {
-      "runtime": "55분",
-      "end": "2027-01-03",
-      "start": "2027-01-02",
       "name": "겨울왕국 [성남]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "전석 50,000원",
+      "start": "2027-01-02",
       "venue": "성남아트센터 (앙상블씨어터)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "55분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -279,16 +283,16 @@
           "url": "https://nol.yanolja.com/ticket/products/26017079"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-03"
     },
     {
-      "runtime": "50분",
-      "end": "2027-02-14",
-      "start": "2027-01-02",
       "name": "사과가 쿵! [수원]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 35,000원",
+      "start": "2027-01-02",
       "venue": "KBS 수원아트홀 (KBS 수원아트홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -299,16 +303,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1771223"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-02-14"
     },
     {
-      "runtime": "50분",
-      "end": "2027-02-27",
-      "start": "2027-01-05",
       "name": "도깨비 호랑이",
       "age": "30개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "아동 16,000원, 성인 8,000원",
+      "start": "2027-01-05",
       "venue": "송파어린이문화회관 (아이소리홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -319,16 +323,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1421264"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-02-27"
     },
     {
-      "runtime": "50분",
-      "end": "2027-01-09",
-      "start": "2027-01-09",
       "name": "오즈의 마법사 [안양]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "현장판매 14,900원, 사전예약 9,900원",
+      "start": "2027-01-09",
       "venue": "안양아트센터 (관악홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -339,16 +343,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1787967"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-09"
     },
     {
-      "runtime": "1시간 5분",
-      "end": "2027-01-10",
-      "start": "2027-01-09",
       "name": "겨울왕국 [수원]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 50,000원, 사전예약 25,000원",
+      "start": "2027-01-09",
       "venue": "수원문화원 (빛누리아트홀) (수원문화원 (빛누리아트홀) )",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간 5분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -359,16 +363,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1781106"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-10"
     },
     {
-      "runtime": "1시간",
-      "end": "2027-01-10",
-      "start": "2027-01-09",
       "name": "라푼젤 [용인]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 40,000원",
+      "start": "2027-01-09",
       "venue": "용인시평생학습관 (여성회관) (큰어울마당)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -383,16 +387,16 @@
           "url": "https://ticket.yes24.com/Perf/61296"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-10"
     },
     {
-      "runtime": "55분",
-      "end": "2027-01-10",
-      "start": "2027-01-09",
       "name": "알라딘 [성남]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "1층석 40,000원, 2층석 30,000원",
+      "start": "2027-01-09",
       "venue": "성남아트리움 (구. 성남시민회관) (대극장)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "55분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -403,16 +407,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1786683"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-10"
     },
     {
-      "runtime": "1시간",
-      "end": "2027-01-16",
-      "start": "2027-01-16",
       "name": "공룡 어드벤처 [서울 강남]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "R석 34,900원, S석 29,900원",
+      "start": "2027-01-16",
       "venue": "KT&G 상상마당 대치아트홀 (KT&G 상상마당 대치아트홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -423,16 +427,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1765775"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-16"
     },
     {
-      "runtime": "1시간 20분",
-      "end": "2027-01-17",
-      "start": "2027-01-16",
       "name": "뽀로로와 타요: 올스타 어드벤처 [용인]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "1층석 77,000원, 2층석 66,000원",
+      "start": "2027-01-16",
       "venue": "용인포은아트홀 (용인포은아트홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간 20분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -443,16 +447,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1792069"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-17"
     },
     {
-      "runtime": "55분",
-      "end": "2027-01-17",
-      "start": "2027-01-16",
       "name": "사과가 쿵! [안양]",
       "age": "20개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 50,000원",
+      "start": "2027-01-16",
       "venue": "평촌아트홀 (평촌아트홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "55분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -463,16 +467,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1792063"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-17"
     },
     {
-      "runtime": "1시간 5분",
-      "end": "2027-01-24",
-      "start": "2027-01-23",
       "name": "로보카폴리: 브룸스타운의 에너지를 지켜라! [용인]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "전석 66,000원",
+      "start": "2027-01-23",
       "venue": "용인시평생학습관 (여성회관) (큰어울마당)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간 5분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -487,16 +491,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1789258"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-24"
     },
     {
-      "runtime": "55분",
-      "end": "2027-01-24",
-      "start": "2027-01-23",
       "name": "오즈의 마법사 [성남]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "R석 40,000원, S석 30,000원",
+      "start": "2027-01-23",
       "venue": "성남아트리움 (구. 성남시민회관) (대극장)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "55분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -507,16 +511,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1793572"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-24"
     },
     {
-      "runtime": "1시간",
-      "end": "2027-01-24",
-      "start": "2027-01-23",
       "name": "장수탕 선녀님 [서울 강동]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "R석 66,000원, S석 44,000원",
+      "start": "2027-01-23",
       "venue": "강동아트센터 (대극장 한강)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -527,16 +531,16 @@
           "url": "https://www.gdfac.or.kr/product/performance/258558"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-24"
     },
     {
-      "runtime": "1시간 10분",
-      "end": "2027-01-24",
-      "start": "2027-01-23",
       "name": "헬로카봇: 카봇크루가 되어줘! [성남]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "R석 70,000원, S석 50,000원",
+      "start": "2027-01-23",
       "venue": "성남아트센터 (오페라하우스)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간 10분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -551,16 +555,16 @@
           "url": "https://timeticket.co.kr/product/7566"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-24"
     },
     {
-      "runtime": "50분",
-      "end": "2027-01-24",
-      "start": "2027-01-24",
       "name": "미녀와 야수 [안양]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "네이버 1인권 판매석 14,900원, 네이버 특가 판매석 9,900원",
+      "start": "2027-01-24",
       "venue": "평촌아트홀 (평촌아트홀)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -571,16 +575,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1788819"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-24"
     },
     {
-      "runtime": "50분",
-      "end": "2027-01-30",
-      "start": "2027-01-30",
       "name": "정글북 [과천]",
       "age": "전체 관람가 · 연령상 관람 가능(표기 기준)",
       "price": "1인권 판매석(예매가) 14,900원, 특가 판매석(예매가) 9,900원, 극장유보석 9,900원",
+      "start": "2027-01-30",
       "venue": "과천시민회관 (대극장)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "50분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -591,16 +595,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1795976"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-30"
     },
     {
-      "runtime": "1시간",
-      "end": "2027-01-31",
-      "start": "2027-01-30",
       "name": "겨울왕국: 겨울이야기 [성남]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 50,000원",
+      "start": "2027-01-30",
       "venue": "성남아트리움 (구. 성남시민회관) (대극장)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -611,16 +615,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1789257"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-01-31"
     },
     {
-      "runtime": "1시간 10분",
-      "end": "2027-02-14",
-      "start": "2027-02-13",
       "name": "인싸가족 [수원]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "R석 70,000원, S석 60,000원",
+      "start": "2027-02-13",
       "venue": "경기아트센터(구. 경기도문화의전당) (대극장)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간 10분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -635,16 +639,16 @@
           "url": "https://ticket.yes24.com/Perf/61457"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-02-14"
     },
     {
-      "runtime": "1시간 15분",
-      "end": "2027-02-21",
-      "start": "2027-02-20",
       "name": "최고다 호기심딱지 시즌4: 우리 몸은 우리가 지킨다! [수원]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 70,000원",
+      "start": "2027-02-20",
       "venue": "경기아트센터(구. 경기도문화의전당) (대극장)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간 15분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -655,16 +659,16 @@
           "url": "https://booking.naver.com/booking/12/bizes/1791944"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:53"
+      "end": "2027-02-21"
     },
     {
-      "runtime": "55분",
-      "end": "2027-02-27",
-      "start": "2027-02-27",
       "name": "돼지책 [과천]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "전석 40,000원",
+      "start": "2027-02-27",
       "venue": "과천시민회관 (소극장)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "55분",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -679,16 +683,16 @@
           "url": "https://ticket.yes24.com/Perf/61527"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-02-27"
     },
     {
-      "runtime": "1시간",
-      "end": "2027-02-28",
-      "start": "2027-02-27",
       "name": "피노키오 [성남]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "1층석 50,000원",
+      "start": "2027-02-27",
       "venue": "성남아트리움 (구. 성남시민회관) (대극장)",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간",
       "links": [
         {
           "label": "공식 공연 정보",
@@ -699,23 +703,27 @@
           "url": "https://booking.naver.com/booking/12/bizes/1802465"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:53"
+      "end": "2027-02-28"
     },
     {
-      "runtime": "1시간 15분",
-      "end": "2027-03-07",
-      "start": "2027-03-06",
       "name": "타키포오, 몬스터 전쟁의 서막: 더 좀비 [수원]",
       "age": "24개월 이상 · 연령상 관람 가능(표기 기준)",
       "price": "R석 70,000원",
+      "start": "2027-03-06",
       "venue": "수원문화원 (빛누리아트홀) (수원문화원 (빛누리아트홀) )",
+      "source_checked": "KOPIS / 확인시각: 2026-12-22 12:43",
+      "runtime": "1시간 15분",
       "links": [
         {
           "label": "공식 공연 정보",
           "url": "https://kopis.or.kr/por/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309137"
+        },
+        {
+          "label": "네이버 예약",
+          "url": "https://booking.naver.com/booking/12/bizes/1802280"
         }
       ],
-      "source_checked": "KOPIS / 확인시각: 2026-12-21 10:52"
+      "end": "2027-03-07"
     }
   ]
 }
